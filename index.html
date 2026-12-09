@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Stay — Quiet Student Houses in Bengaluru</title>
+  <meta name="description" content="Student Stay builds and runs small, quiet houses for students in Koramangala and Indiranagar, Bengaluru: 8 to 12 rooms around one dining table, acoustic felt walls, and all bills in the monthly rent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header id="top" class="top">
+    <div class="wrap top-in">
+      <a href="#hero" class="brand" aria-label="Student Stay, back to the top">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M3 5.5H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M5.5 5.5V20.5C7 19.5 8.5 20.5 10 19.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 5.5V19.5C11.5 20.5 13 19.5 14.5 20.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 5.5C17.5 11.5 19.5 15.5 21.5 20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M20.5 5.5V20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Student Stay</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#made">The houses</a>
+        <a href="#rent">Rent finder</a>
+        <a href="#voices">Tenants</a>
+        <a href="#rooms">Rooms</a>
+      </nav>
+
+      <button type="button" class="btn btn-primary open-book">Book a viewing</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 3D Curtain Theatre & Hero -->
+    <section id="hero" class="theatre">
+      <div class="stage">
+        <canvas id="gl" aria-label="Interactive 3D dollhouse cross-section of a Student Stay house behind a drawn curtain"></canvas>
+        <div class="veil" aria-hidden="true"></div>
+        <div class="shade shade-top" aria-hidden="true"></div>
+        <div class="shade shade-bot" aria-hidden="true"></div>
+
+        <div class="wrap stage-ui">
+          <div class="hero-copy" id="heroCopy">
+            <p class="eyebrow">Student houses in Bengaluru since 2019</p>
+            <h1>A soft place to <span class="hi">live</span> and study.</h1>
+            <p class="lede">
+              Student Stay builds and runs small, quiet houses for students in Koramangala and Indiranagar:
+              8 to 12 rooms around one dining table, felt on the walls, handloom curtains at the windows
+              and every bill in the rent.
+            </p>
+            <div class="hero-actions">
+              <a href="#rent" class="btn btn-primary">Find your room</a>
+              <button type="button" class="btn btn-ghost open-book">Book a viewing</button>
+            </div>
+            <dl class="facts">
+              <div>
+                <dt class="num">14</dt>
+                <dd>houses in Bengaluru</dd>
+              </div>
+              <div>
+                <dt class="num">₹11,000</dt>
+                <dd>a month at the least, bills in</dd>
+              </div>
+              <div>
+                <dt class="num">4 min</dt>
+                <dd>walk to campus or metro</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="cap" id="chapCard" aria-live="polite">
+            <p class="cap-kicker" id="capKicker">Chapter 1 of 5</p>
+            <h2 id="capTitle">Ten rooms, one table</h2>
+            <p class="cap-body" id="capBody">
+              Gulmohar House is a restored bungalow off 80 Feet Road in Koramangala, rebuilt inside as ten rooms around one kitchen. A resident house manager, a shaded cycle stand, five minutes on foot to campus.
+            </p>
+            <ul class="cap-pills" id="capPills">
+              <li>10 rooms</li>
+              <li>2 floors and a terrace</li>
+              <li>Built 1998, relined 2024</li>
+            </ul>
+          </aside>
+
+          <div class="cue" id="scrollCue" aria-hidden="true">
+            <span class="cue-line"></span>
+            <span>Scroll to draw the curtain</span>
+          </div>
+        </div>
+
+        <div class="chap-bar">
+          <div class="wrap">
+            <ol class="chap" id="chapNav" aria-label="House tour chapters">
+              <li><button type="button" class="is-active" data-chap="0"><span class="prog"></span><span>1. The house</span></button></li>
+              <li><button type="button" data-chap="1"><span class="prog"></span><span>2. Your room</span></button></li>
+              <li><button type="button" data-chap="2"><span class="prog"></span><span>3. The kitchen</span></button></li>
+              <li><button type="button" data-chap="3"><span class="prog"></span><span>4. Quiet room</span></button></li>
+              <li><button type="button" data-chap="4"><span class="prog"></span><span>5. Lights low</span></button></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduced-motion fallback summary -->
+      <div class="static-chap wrap">
+        <article class="static-item">
+          <h3>1. The house — Ten rooms, one table</h3>
+          <p>Gulmohar House is a restored bungalow off 80 Feet Road in Koramangala, rebuilt inside as ten rooms around one kitchen. A resident house manager, a shaded cycle stand, five minutes on foot to campus.</p>
+        </article>
+        <article class="static-item">
+          <h3>2. Your room</h3>
+          <p>Thirteen square metres with a 140 cm teakwood desk under the window, acoustic felt on the party wall and blackout handloom curtains you can pull right across.</p>
+        </article>
+        <article class="static-item">
+          <h3>3. The kitchen — The table</h3>
+          <p>Twelve seats, two induction hubs, a shared pantry and a fridge shelf each. Once a month we pay for Sunday house dinner, and the house decides its own rules over it.</p>
+        </article>
+        <article class="static-item">
+          <h3>4. The quiet room</h3>
+          <p>No speakers and no calls. A reading room with a deep sofa, a desk lamp each and 300 books left behind by seniors before you.</p>
+        </article>
+        <article class="static-item">
+          <h3>5. Lights low</h3>
+          <p>Quiet hours from 23:00 to 07:00, cork under every floor, felt behind every bed. Ten people, one house, and you can still hear the Bengaluru rain.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. How a House Is Made -->
+    <section id="made" class="sec">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Built soft on purpose, so ten people can work in one house.</h2>
+          <p>
+            Most student PGs are bare concrete and hard tile: cheap to build, loud to live in.
+            We lease independent Bengaluru bungalows and villas, strip them back and line them
+            with cloth, cork and timber. Sound stops at your door.
+          </p>
+        </div>
+
+        <div class="made-grid">
+          <dl class="specs rv">
+            <div>
+              <dt class="num">38 <span>mm</span></dt>
+              <dd>acoustic wool felt on every party wall, woven by a mill in Panipat</dd>
+            </div>
+            <div>
+              <dt class="num">620 <span>g/m²</span></dt>
+              <dd>interlined handloom curtains, floor length, 98% blackout</dd>
+            </div>
+            <div>
+              <dt class="num">11 to 15 <span>m²</span></dt>
+              <dd>per room, each with a 140 cm teakwood desk and a reading lamp</dd>
+            </div>
+            <div>
+              <dt class="num">1:5</dt>
+              <dd>one cooking hub per five people, a fridge shelf and a larder locker each</dd>
+            </div>
+            <div>
+              <dt class="num">23:00</dt>
+              <dd>quiet hours to 07:00, agreed by the house at its first Sunday dinner</dd>
+            </div>
+            <div>
+              <dt class="num">1</dt>
+              <dd>house manager for every house, living no more than two lanes away</dd>
+            </div>
+          </dl>
+
+          <aside class="sound rv" id="soundCard">
+            <h3>Music next door, heard from your desk</h3>
+            <p class="sound-sub">
+              A neighbour plays music at 85 dB. This is what reaches your room through the party wall.
+            </p>
+            <ul class="bars" id="bars">
+              <li>
+                <div class="bar-row">
+                  <span>Typical concrete PG room</span>
+                  <strong class="num">41 dB</strong>
+                </div>
+                <div class="bar"><span class="fill fill-concrete" style="--v: 0.820;"></span></div>
+              </li>
+              <li>
+                <div class="bar-row">
+                  <span>A quiet library</span>
+                  <strong class="num">35 dB</strong>
+                </div>
+                <div class="bar"><span class="fill fill-library" style="--v: 0.700;"></span></div>
+              </li>
+              <li>
+                <div class="bar-row">
+                  <span>A Student Stay room</span>
+                  <strong class="num">27 dB</strong>
+                </div>
+                <div class="bar"><span class="fill fill-stay" style="--v: 0.540;"></span></div>
+              </li>
+            </ul>
+            <p class="sound-note">
+              Measured by our acoustic engineer in Banyan House and a 2023 PG block on Tavarekere Main Road, March 2026.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Rent Finder -->
+    <section id="rent" class="sec">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Pick a house and a room. The bills are already in.</h2>
+          <p>
+            One monthly price covers your room, electricity, DG backup, RO drinking water,
+            300 Mbps fibre broadband, contents cover and housekeeping three times a week.
+            Zero brokerage, no meters, no surprises in May.
+          </p>
+        </div>
+
+        <div class="calc">
+          <div class="calc-in rv">
+            <fieldset class="step">
+              <legend>1. Choose a house: 4 of our 14 have rooms free for 2027 to 2028</legend>
+              <div class="house-grid">
+                <label class="choice-card">
+                  <input type="radio" name="house" value="amaltas">
+                  <span class="choice-body">
+                    <span class="choice-title">Amaltas House</span>
+                    <span class="choice-meta">14 5th Cross, Koramangala 4th Block, 6 min walk</span>
+                    <span class="choice-meta">8 rooms around one table</span>
+                    <span class="choice-avail">3 of 8 rooms free</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="house" value="gulmohar" checked>
+                  <span class="choice-body">
+                    <span class="choice-title">Gulmohar House</span>
+                    <span class="choice-meta">22 1st Main, Koramangala 6th Block, 5 min walk</span>
+                    <span class="choice-meta">10 rooms around one table</span>
+                    <span class="choice-avail">6 of 10 rooms free</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="house" value="banyan">
+                  <span class="choice-body">
+                    <span class="choice-title">Banyan House</span>
+                    <span class="choice-meta">8 12th Main, Indiranagar HAL 2nd Stage, 4 min to Metro</span>
+                    <span class="choice-meta">12 rooms around one table</span>
+                    <span class="choice-avail">8 of 12 rooms free</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="house" value="ashoka">
+                  <span class="choice-body">
+                    <span class="choice-title">Ashoka House</span>
+                    <span class="choice-meta">41 Bannerghatta Road, Bilekahalli, 9 min to IIM-B</span>
+                    <span class="choice-meta">10 rooms around one table</span>
+                    <span class="choice-avail">4 of 10 rooms free</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="step">
+              <legend>2. Choose a room</legend>
+              <div class="room-grid">
+                <label class="choice-card">
+                  <input type="radio" name="room" value="snug">
+                  <span class="choice-body">
+                    <span class="choice-title">The Snug</span>
+                    <span class="choice-meta">11 m²</span>
+                    <span class="choice-price num" data-room-price="snug">₹12,000/mo</span>
+                    <span class="choice-avail" data-room-avail="snug">2 free</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="room" value="standard" checked>
+                  <span class="choice-body">
+                    <span class="choice-title">The Standard</span>
+                    <span class="choice-meta">13 m²</span>
+                    <span class="choice-price num" data-room-price="standard">₹14,000/mo</span>
+                    <span class="choice-avail" data-room-avail="standard">3 free</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="room" value="window">
+                  <span class="choice-body">
+                    <span class="choice-title">The Window</span>
+                    <span class="choice-meta">15 m²</span>
+                    <span class="choice-price num" data-room-price="window">₹16,500/mo</span>
+                    <span class="choice-avail" data-room-avail="window">1 free</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="step">
+              <legend>3. How long and how to pay</legend>
+              <div class="seg-group">
+                <div class="seg" role="radiogroup" aria-label="Contract length">
+                  <label>
+                    <input type="radio" name="months" value="10" checked>
+                    <span>10 months, academic year</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="months" value="12">
+                    <span>12 months, stay the summer</span>
+                  </label>
+                </div>
+
+                <div class="seg" role="radiogroup" aria-label="Payment schedule">
+                  <label>
+                    <input type="radio" name="pay" value="semester" checked>
+                    <span>2 semester payments</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="pay" value="monthly">
+                    <span>Monthly via UPI / NACH</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="calc-out rv" aria-live="polite">
+            <div class="out-head">
+              <p class="out-house" id="outHouse">Gulmohar House · 22 1st Main, Koramangala</p>
+              <p class="out-room"><span id="outRoom">The Standard</span> · <span id="outSize" class="num">13 m²</span></p>
+            </div>
+
+            <div class="out-price-row">
+              <strong class="out-price num" id="outMonthly">₹14,000</strong>
+              <span class="out-per">a month, <span id="outDaily" class="num">₹467</span> a day</span>
+            </div>
+
+            <div class="split" id="splitBar" aria-hidden="true">
+              <span class="sp-room" id="spRoom"></span>
+              <span class="sp-power" id="spPower"></span>
+              <span class="sp-water" id="spWater"></span>
+              <span class="sp-net" id="spNet"></span>
+              <span class="sp-clean" id="spClean"></span>
+            </div>
+
+            <ul class="breakdown">
+              <li><span>Your room and the house</span><strong class="num" id="outRoomPart">₹11,400</strong></li>
+              <li><span>Electricity &amp; DG backup</span><strong class="num">₹1,100</strong></li>
+              <li><span>RO drinking water &amp; supply</span><strong class="num">₹400</strong></li>
+              <li><span>300 Mbps fibre broadband</span><strong class="num">₹450</strong></li>
+              <li><span>Contents cover</span><strong class="num">₹150</strong></li>
+              <li><span>Housekeeping of shared rooms</span><strong class="num">₹500</strong></li>
+            </ul>
+
+            <div class="out-pay">
+              <p class="out-pay-title">How you pay</p>
+              <p class="out-pay-desc" id="outPayDesc">
+                ₹5,000 refundable booking hold now, 1st semester (₹65,000) on 25 Jul 2027, 2nd semester (₹70,000) on 5 Jan 2028.
+              </p>
+              <div class="out-total">
+                <span id="outTotalLabel">10 months in total</span>
+                <strong class="num" id="outTotal">₹1,40,000</strong>
+              </div>
+              <p class="out-dates" id="outDates">
+                Keys on Sun, 1 Aug 2027, hand back on Wed, 31 May 2028
+              </p>
+            </div>
+
+            <div class="ring-wrap">
+              <svg id="ring" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"></svg>
+              <p id="ringLabel">10 rooms around one dining table, Koramangala 6th Block.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="bookThisBtn">
+              Book a viewing of this room
+            </button>
+          </aside>
+        </div>
+
+        <div class="terms rv">
+          <p class="terms-title">Your contract against the Bengaluru university year</p>
+          <svg id="termSvg" viewBox="0 0 920 116" role="img" aria-label="Academic calendar timeline comparing your Student Stay contract with Odd Semester, Even Semester, and Summer Term"></svg>
+          <p class="terms-note">
+            Odd Semester 2 Aug to 26 Nov 2027, Even Semester 3 Jan to 28 Apr 2028, Summer Term 8 May to 14 Jul 2028.
+            Your room stays yours over the breaks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tenants -->
+    <section id="voices" class="sec voices">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>What people say once they have lived it.</h2>
+        </div>
+
+        <div class="quotes">
+          <figure class="quote q1 rv" style="--i:0">
+            <blockquote>
+              “I finished my thesis draft at the dining table at two in the morning. Nobody heard the kettle, and nobody heard me stress over chapter four either.”
+            </blockquote>
+            <figcaption>
+              <strong>Ananya Kulkarni</strong>
+              <span>Third year, Economics, Gulmohar House</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote q2 rv" style="--i:1">
+            <blockquote>
+              “We visited eleven PGs in Koramangala. Student Stay was the only one where the house manager knew every resident’s name, and the bills line never moved.”
+            </blockquote>
+            <figcaption>
+              <strong>Rajesh Nair</strong>
+              <span>Father of a first year in Amaltas House</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote q3 rv" style="--i:2">
+            <blockquote>
+              “First year I booked a Snug. Second year I asked for the same room back. Third year the house asked me to stay.”
+            </blockquote>
+            <figcaption>
+              <strong>Rohan Deshmukh</strong>
+              <span>Fourth year, Architecture, Banyan House</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="renew rv">
+          Last year 74 of every 100 residents renewed their Student Stay room for the next year,
+          and 9 of our 14 house managers were once residents.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Rooms & Pricing Tiers -->
+    <section id="rooms" class="sec">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Three kinds of room. One dining table.</h2>
+          <p>
+            Prices are for a 10 room house on a 10 month contract. Eight room houses cost ₹800 more a month,
+            twelve room houses ₹500 less.
+          </p>
+        </div>
+
+        <div class="plans">
+          <article class="plan rv" style="--i:0">
+            <h3>The Snug</h3>
+            <p class="plan-price"><strong class="num">₹12,000</strong> <span>a month</span></p>
+            <p class="plan-sub num">11 m², ₹1,20,000 for the year</p>
+            <ul>
+              <li>Small double bed, under-bed storage drawers</li>
+              <li>140 cm teakwood desk, reading lamp</li>
+              <li>Felt party wall and blackout handloom curtains</li>
+              <li>Shared bathroom, one per three rooms</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full open-book-room" data-room="snug">Book a viewing</button>
+          </article>
+
+          <article class="plan mid rv" style="--i:1">
+            <h3>The Standard</h3>
+            <p class="plan-price"><strong class="num">₹14,000</strong> <span>a month</span></p>
+            <p class="plan-sub num">13 m², ₹1,40,000 for the year</p>
+            <ul>
+              <li>Double bed, cotton linen bedding on arrival</li>
+              <li>Teak desk, ergonomic chair and bookshelf wall</li>
+              <li>Attached shower room of your own</li>
+              <li>Most chosen: 6 in every 10 rooms</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full open-book-room" data-room="standard">Book a viewing</button>
+          </article>
+
+          <article class="plan rv" style="--i:2">
+            <h3>The Window</h3>
+            <p class="plan-price"><strong class="num">₹16,500</strong> <span>a month</span></p>
+            <p class="plan-sub num">15 m², ₹1,65,000 for the year</p>
+            <ul>
+              <li>Corner window with a cushioned seat</li>
+              <li>Double bed and a wide study desk</li>
+              <li>Attached shower room of your own</li>
+              <li>One or two per house, they go first</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full open-book-room" data-room="window">Book a viewing</button>
+          </article>
+        </div>
+
+        <p class="incl rv">
+          Every price includes ₹2,600 a month of bills: electricity and DG backup ₹1,100, RO drinking water ₹400,
+          fibre broadband ₹450, contents cover ₹150, housekeeping of shared rooms ₹500.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Bottom CTA Banner -->
+    <section class="cta">
+      <div class="wrap cta-in">
+        <h2>Come and sit at the table before you sign anything.</h2>
+        <div class="cta-side">
+          <p>
+            Viewings run weekdays at 16:00 and 17:30 and Saturdays from 10:00 to 13:30.
+            Bring your parents, bring a friend, open every cupboard.
+          </p>
+          <button type="button" class="btn btn-linen open-book">Book a viewing</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="#hero" class="brand brand-light">
+            <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <path d="M3 5.5H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M5.5 5.5V20.5C7 19.5 8.5 20.5 10 19.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 5.5V19.5C11.5 20.5 13 19.5 14.5 20.5V5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 5.5C17.5 11.5 19.5 15.5 21.5 20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M20.5 5.5V20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>Student Stay</span>
+          </a>
+          <p>Student Stay Homes Pvt. Ltd., The Linen Loft, 14 12th Main Road, Indiranagar, Bengaluru 560038</p>
+          <p>Office open Monday to Saturday, 09:30 to 18:30 IST. Resident warden line for tenants, every night.</p>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h3>Houses</h3>
+            <ul>
+              <li><a href="#rent" data-house="amaltas">Amaltas House</a></li>
+              <li><a href="#rent" data-house="gulmohar">Gulmohar House</a></li>
+              <li><a href="#rent" data-house="banyan">Banyan House</a></li>
+              <li><a href="#rent" data-house="ashoka">Ashoka House</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Living here</h3>
+            <ul>
+              <li><a href="#made">How a house is made</a></li>
+              <li><a href="#rooms">Rooms and prices</a></li>
+              <li><a href="#rent">Semester dates</a></li>
+              <li><a href="#voices">Tenants</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Parents</h3>
+            <ul>
+              <li><a href="#rent">What the rent covers</a></li>
+              <li><a href="#made">Quiet hours</a></li>
+              <li><button type="button" class="link-btn open-book">Book a viewing</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bot">
+        <p>Student Stay Homes Pvt. Ltd., registered in Karnataka, CIN U70109KA2019PTC128441. Verified student housing operator.</p>
+        <p>BBMP compliant student residences, Koramangala and Indiranagar wards.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <dialog id="bookDialog" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeDialog" aria-label="Close booking dialog">×</button>
+
+      <div id="bookFormWrap">
+        <h2 id="modalTitle">Book a viewing</h2>
+        <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Aarav Menon" required>
+            <p class="err" id="errName"></p>
+          </div>
+
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="e.g. aarav@example.in" required>
+            <p class="err" id="errEmail"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fRole">I am</label>
+              <select id="fRole" name="role">
+                <option value="A student">A student</option>
+                <option value="A parent or guardian">A parent or guardian</option>
+                <option value="Someone else">Someone else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fHouse">House</label>
+              <select id="fHouse" name="house">
+                <option value="amaltas">Amaltas House</option>
+                <option value="gulmohar" selected>Gulmohar House</option>
+                <option value="banyan">Banyan House</option>
+                <option value="ashoka">Ashoka House</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fRoom">Room</label>
+              <select id="fRoom" name="room">
+                <option value="snug">The Snug</option>
+                <option value="standard" selected>The Standard</option>
+                <option value="window">The Window</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDate">Date</label>
+              <input id="fDate" name="date" type="date" min="2026-12-11" required>
+              <p class="err" id="errDate"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fTime">Time</label>
+            <select id="fTime" name="time" required>
+              <option value="">Choose a time</option>
+            </select>
+            <p class="err" id="errTime"></p>
+          </div>
+
+          <div class="field field-check">
+            <label class="check">
+              <input type="checkbox" id="fAgree" required>
+              <span>I know viewings happen in a shared house while residents are studying.</span>
+            </label>
+            <p class="err" id="errAgree"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Confirm viewing</button>
+        </form>
+      </div>
+
+      <div id="bookDone" class="book-done" hidden>
+        <p class="done-kicker">Viewing confirmed</p>
+        <h2>See you at the table.</h2>
+        <p id="doneSummary" class="done-summary"></p>
+        <div class="done-ref">
+          <span>Reference</span>
+          <strong class="num" id="doneCode">SS-1212-4161</strong>
+        </div>
+        <button type="button" class="btn btn-outline btn-full" id="doneClose">Back to the house</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
