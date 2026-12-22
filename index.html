@@ -51,7 +51,14 @@
     <!-- 1. 3D Double-Curtain Mountain Reveal & Door-to-Balcony Fly-Through -->
     <section id="hero" class="theatre">
       <div class="stage">
-        <canvas id="gl" aria-label="Interactive 3D Himalayan mountain landscape and Tessimo Homes wooden homestay tour"></canvas>
+        <div class="cinema" id="cinema" aria-hidden="true">
+          <img class="cinema-layer is-active" data-scene="0" src="./assets/homestay-exterior.jpg" alt="" decoding="async" fetchpriority="high">
+          <img class="cinema-layer" data-scene="1" src="./assets/homestay-bedroom.jpg" alt="" decoding="async">
+          <img class="cinema-layer" data-scene="2" src="./assets/homestay-dining.jpg" alt="" decoding="async">
+          <img class="cinema-layer" data-scene="3" src="./assets/homestay-balcony.jpg" alt="" decoding="async">
+          <img class="cinema-layer" data-scene="4" src="./assets/kanchenjunga-vista.jpg" alt="" decoding="async">
+        </div>
+        <canvas id="gl" aria-label="Interactive 3D velvet curtains, doorway transition, and Mount Kanchenjunga homestay tour"></canvas>
         <div class="veil" aria-hidden="true"></div>
         <div class="shade shade-top" aria-hidden="true"></div>
         <div class="shade shade-bot" aria-hidden="true"></div>
