@@ -140,19 +140,20 @@ function makeVelvetCurtainTexture() {
   const ctx = c.getContext('2d');
 
   const g = ctx.createLinearGradient(0, 0, 256, 0);
-  g.addColorStop(0, '#4E190F');
-  g.addColorStop(0.5, '#6E2719');
-  g.addColorStop(1, '#44150D');
+  g.addColorStop(0, '#5E1E13');
+  g.addColorStop(0.5, '#8E3220');
+  g.addColorStop(1, '#541A10');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, c.width, c.height);
 
   for (let x = 0; x < c.width; x += 4) {
-    ctx.fillStyle = x % 8 === 0 ? 'rgba(255,220,200,0.045)' : 'rgba(15,5,2,0.16)';
+    ctx.fillStyle = x % 8 === 0 ? 'rgba(255,220,200,0.06)' : 'rgba(15,5,2,0.18)';
     ctx.fillRect(x, 0, 2, c.height);
   }
 
-  ctx.fillStyle = 'rgba(231, 180, 90, 0.72)';
-  ctx.fillRect(0, 482, c.width, 5);
+  ctx.fillStyle = 'rgba(231, 180, 90, 0.85)';
+  ctx.fillRect(0, 466, c.width, 8);
+  ctx.fillRect(0, 482, c.width, 4);
 
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
@@ -232,20 +233,23 @@ function buildDoubleCurtains(scene) {
   const left = makeHalf(-1);
   const right = makeHalf(1);
 
-  function update(openAmt, time) {
+  function update(openFactor, visibleHalfW, time) {
+    const innerX = visibleHalfW * openFactor;
+    const compress = THREE.MathUtils.clamp(1 - openFactor * 0.36, 0.56, 1);
+    const halfPanelW = 4.3 * compress;
+    const pleatAmp = 0.24 + openFactor * 0.16;
+
     [left, right].forEach((panel) => {
       const { mesh, geo, pos, baseX, baseY, sideSign } = panel;
-      mesh.position.x = sideSign * (3.85 + openAmt * 6.5);
-      mesh.position.z = 5.35 + openAmt * 1.1;
+      mesh.position.x = sideSign * (innerX + halfPanelW);
+      mesh.position.z = 5.35;
 
-      const pleatAmp = 0.25 + openAmt * 0.22;
       for (let i = 0; i < pos.count; i++) {
         const u = (baseX[i] + 4.3) / 8.6;
         const yNorm = (4.3 - baseY[i]) / 8.6;
-        const compress = 1 - openAmt * 0.42;
         const x = baseX[i] * compress;
-        const sway = Math.sin(time * 1.1 + u * 4.5 + sideSign) * 0.035 * yNorm;
-        const z = Math.sin(u * Math.PI * 11) * pleatAmp * (0.35 + 0.65 * yNorm) + sway;
+        const sway = Math.sin(time * 1.15 + u * 4.5 + sideSign) * 0.035 * yNorm;
+        const z = Math.sin(u * Math.PI * 12) * pleatAmp * (0.35 + 0.65 * yNorm) + sway;
         pos.setXYZ(i, x, baseY[i], z);
       }
       pos.needsUpdate = true;
@@ -490,15 +494,18 @@ function initStage3D() {
     smoothProgress += (scrollProgress - smoothProgress) * 0.07;
     const p = smoothProgress;
 
-    // Graceful curtain parting on arrival (0.18 -> 0.58) so Kanchenjunga & homestay shine immediately
-    const introEase = reduced ? 1 : THREE.MathUtils.smoothstep(Math.min(1, t / 1.25), 0, 1);
-    const baseOpen = THREE.MathUtils.lerp(0.18, 0.58, introEase);
+    // Responsive visible half-width at the curtain plane (z=5.35, distance=6.05 from camera z=11.4)
+    const visibleHalfW = Math.tan(THREE.MathUtils.degToRad(20)) * 6.05 * camera.aspect;
 
-    const curtainOpen = reduced
-      ? 0.72
-      : p < 0.18
-        ? baseOpen + THREE.MathUtils.clamp(p / 0.18, 0, 1) * (0.78 - baseOpen)
-        : THREE.MathUtils.clamp(0.78 + ((p - 0.18) / 0.1) * 0.45, 0.78, 1.22);
+    // 0.16 at y=0 (dramatic theater curtains framing central peak peek) -> 0.78 at Chapter 1 -> 1.18 clear for Chapters 2-5
+    let openFactor;
+    if (reduced) {
+      openFactor = 0.78;
+    } else if (p < 0.2) {
+      openFactor = 0.16 + THREE.MathUtils.smoothstep(p, 0.0, 0.18) * 0.62;
+    } else {
+      openFactor = 0.78 + THREE.MathUtils.smoothstep(p, 0.2, 0.28) * 0.42;
+    }
 
     if (!reduced) {
       const heroVisible = p < 0.07;
@@ -528,7 +535,7 @@ function initStage3D() {
     motes.rotation.y = t * 0.014;
     motes.position.y = Math.sin(t * 0.4) * 0.14;
 
-    curtains.update(curtainOpen, t);
+    curtains.update(openFactor, visibleHalfW, t);
     renderer.render(scene, camera);
   }
 
