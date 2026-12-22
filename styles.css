@@ -46,6 +46,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--linen);
+  overflow-x: clip;
 }
 
 body {
@@ -55,6 +56,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--linen);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -628,8 +630,31 @@ a {
 }
 
 .specs > div {
+  position: relative;
   border-top: 1px solid var(--line);
   padding-top: var(--s2);
+  transition: transform 0.35s var(--ease);
+}
+
+.specs > div::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--madder);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease);
+}
+
+.specs.in > div::after {
+  transform: scaleX(1);
+}
+
+.specs > div:hover {
+  transform: translateY(-2px);
 }
 
 .specs dt {
@@ -780,11 +805,13 @@ a {
   border-radius: 16px;
   background: var(--card);
   border: 1.5px solid var(--line);
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .choice-card:hover .choice-body {
   border-color: var(--line-2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(42, 30, 23, 0.07);
 }
 
 .choice-card input:focus-visible + .choice-body {
@@ -1060,6 +1087,13 @@ a {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 20px 22px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s var(--ease);
+}
+
+.food-pill:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-2);
+  box-shadow: 0 14px 32px rgba(42, 30, 23, 0.08);
 }
 
 .food-pill h3 {
@@ -1088,6 +1122,12 @@ a {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--s3);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.quote:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(42, 30, 23, 0.08);
 }
 
 .q1 { grid-column: 1 / 8; }
@@ -1136,6 +1176,16 @@ a {
   padding: clamp(26px, 3vw, 36px);
   display: flex;
   flex-direction: column;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.35s var(--ease);
+}
+
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(42, 30, 23, 0.12);
+}
+
+.plan.mid:hover {
+  box-shadow: 0 24px 52px rgba(29, 20, 16, 0.32);
 }
 
 .plan.mid {
@@ -1523,6 +1573,67 @@ a {
   color: var(--on-night-2);
 }
 
+.wm-foot a {
+  color: var(--lamp);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.wm-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Subtle Corner Watermark */
+.wm-badge {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(29, 20, 16, 0.72);
+  border: 1px solid rgba(243, 235, 221, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--on-night-2);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), color 0.25s var(--ease);
+}
+
+body.past-hero .wm-badge {
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+.wm-badge:hover {
+  opacity: 1;
+  color: var(--lamp);
+}
+
+@keyframes pricePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); color: var(--lamp); }
+  100% { transform: scale(1); }
+}
+
+.is-popping {
+  display: inline-block;
+  animation: pricePop 0.36s var(--ease);
+}
+
+@keyframes waGlow {
+  0%, 100% { box-shadow: 0 10px 28px rgba(15, 32, 22, 0.34), 0 0 0 0 rgba(30, 122, 75, 0.42); }
+  50% { box-shadow: 0 12px 30px rgba(15, 32, 22, 0.4), 0 0 0 10px rgba(30, 122, 75, 0); }
+}
+
 /* Floating Bottom WhatsApp Button */
 .wa-fab {
   position: fixed;
@@ -1540,7 +1651,7 @@ a {
   text-decoration: none;
   font-size: 0.94rem;
   font-weight: 600;
-  box-shadow: 0 10px 28px rgba(15, 32, 22, 0.34);
+  animation: waGlow 3.2s ease-in-out infinite;
   transition: background-color 0.22s var(--ease), transform 0.22s var(--ease), bottom 0.3s var(--ease);
 }
 
@@ -1557,14 +1668,23 @@ body.past-hero .wa-fab {
 /* Scroll reveal */
 .rv {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  transition-delay: calc(var(--i, 0) * 80ms);
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 
 .rv.in {
   opacity: 1;
   transform: none;
+}
+
+.sec-head .rv-line,
+.specs > div,
+.food-pill,
+.plan,
+.house-grid .choice-card,
+.room-grid .choice-card {
+  will-change: transform, opacity;
 }
 
 /* Responsive */
@@ -1746,7 +1866,8 @@ body.past-hero .wa-fab {
     padding: 4px 10px;
   }
 
-  .cue {
+  .cue,
+  .wm-badge {
     display: none;
   }
 

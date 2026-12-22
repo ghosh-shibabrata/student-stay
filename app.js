@@ -23,9 +23,9 @@ const CHAPTERS = [
   },
   {
     kicker: 'Chapter 4 of 5',
-    title: 'Step out onto the balcony',
-    body: 'Open the French balcony doors onto your private cantilevered wooden deck with cane chairs, Darjeeling first-flush tea, terracotta flower pots, and tea-garden slopes stretching below.',
-    pills: ['Private Wooden Balcony', 'Tea Garden Trails', 'Morning Tea Deck'],
+    title: 'Candlelit balcony for two',
+    body: 'Open the French balcony doors onto your private wooden deck lit with warm fairy lights and brass lanterns—cane chairs, woollen shawls, steaming Darjeeling tea, and Mount Kanchenjunga glowing in rose-gold twilight.',
+    pills: ['Warm Fairy Lights', 'Lanterns & Shawls', 'Rose-Gold Kanchenjunga'],
   },
   {
     kicker: 'Chapter 5 of 5',
@@ -534,6 +534,9 @@ function initStage3D() {
 
     motes.rotation.y = t * 0.014;
     motes.position.y = Math.sin(t * 0.4) * 0.14;
+    const balconyGlow = p >= 0.65 && p <= 0.88 ? 1 : 0;
+    motes.material.size = THREE.MathUtils.lerp(motes.material.size, balconyGlow ? 0.068 : 0.042, 0.06);
+    motes.material.opacity = THREE.MathUtils.lerp(motes.material.opacity, balconyGlow ? 0.78 : 0.45, 0.06);
 
     curtains.update(openFactor, visibleHalfW, t);
     renderer.render(scene, camera);
@@ -644,16 +647,16 @@ function initCalculator() {
     outTotal.textContent = inr(total);
     ringLabel.textContent = cottage.elevNote;
 
+    [outNightly, outTotal].forEach((el) => {
+      el.classList.remove('is-popping');
+      void el.offsetWidth;
+      el.classList.add('is-popping');
+    });
+
     if (calcWaBtn) {
       const mealDesc = meals === 'full' ? 'Full Board (Breakfast + Dinner)' : 'Bed & Morning Tea';
       const msg =
-        `Hi Tessimo Homes, I would like to book:\n` +
-        `• Homestay: ${cottage.name}\n` +
-        `• Room: ${room.name}\n` +
-        `• Duration: ${nights} nights for ${guests} ${guests === 1 ? 'guest' : 'guests'}\n` +
-        `• Meals: ${mealDesc}\n` +
-        `• Estimated Total: ${inr(total)}\n` +
-        `Please share availability and check-in details.`;
+        `Hi Tessimo Technology, I tried your Tessimo Homes website demo (tested ${cottage.name} · ${room.name} · ${nights} nights · ${mealDesc} · ${inr(total)}) and would like to get a custom website built for my homestay/hotel. Please share pricing & timeline.`;
       calcWaBtn.href = waUrl(msg);
     }
   }
@@ -854,14 +857,7 @@ function initBookingDemo(calc) {
     doneCode.textContent = ref;
 
     doneWaLink.href = waUrl(
-      `Hi Tessimo Homes, I just completed an onsite booking demo (${ref}):\n` +
-        `• Guest: ${fName.value.trim()} (${fPhone.value.trim()})\n` +
-        `• Homestay: ${cottageName}\n` +
-        `• Room: ${roomName}\n` +
-        `• Dates: ${fCheckin.value} to ${checkoutStr} (${nights} nights, ${guests} guests)\n` +
-        `• Meals: ${mealLabel}\n` +
-        `• Transfer: ${fCab.value}\n` +
-        `• Estimated Total: ${inr(total)}`
+      `Hi Tessimo Technology, I just tested the onsite booking demo (${ref} · ${cottageName} · ${roomName} · ${inr(total)}) on your Tessimo Homes showcase and want to get a website + booking system like this built for my business!`
     );
 
     formWrap.hidden = true;
@@ -869,8 +865,86 @@ function initBookingDemo(calc) {
   });
 }
 
+/* --------------------------------------------------------------------------
+ * 7. Smooth GSAP Scroll Choreography Across Lower Sections
+ * ------------------------------------------------------------------------*/
+function initSectionAnimations() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const staggerReveal = (selector, triggerSel, extra = {}) => {
+    const els = document.querySelectorAll(selector);
+    if (!els.length) return;
+    gsap.from(els, {
+      y: extra.y ?? 26,
+      x: extra.x ?? 0,
+      opacity: 0,
+      duration: extra.duration ?? 0.75,
+      stagger: extra.stagger ?? 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: triggerSel,
+        start: 'top 84%',
+        once: true,
+      },
+    });
+  };
+
+  staggerReveal('#homestay .specs > div', '#homestay .specs', { y: 24, stagger: 0.08 });
+  staggerReveal('#hills .house-grid .choice-card', '#hills .house-grid', { y: 22, stagger: 0.07 });
+  staggerReveal('#hills .room-grid .choice-card', '#hills .room-grid', { y: 22, stagger: 0.09 });
+  staggerReveal('#food .food-pill', '#food .food-strip', { y: 28, stagger: 0.1 });
+  staggerReveal('#rooms .plan', '#rooms .plans', { y: 34, stagger: 0.12 });
+  staggerReveal('#whatsapp-cta h2, #whatsapp-cta .cta-side', '#whatsapp-cta', { y: 24, stagger: 0.14 });
+
+  // Alternating horizontal entry for guest quotes
+  [
+    ['#food .q1', -20, 0],
+    ['#food .q2', 20, 0],
+    ['#food .q3', 0, 26],
+  ].forEach(([sel, xVal, yVal]) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    gsap.from(el, {
+      x: xVal,
+      y: yVal,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 86%',
+        once: true,
+      },
+    });
+  });
+
+  // Animate seasonal chart bars horizontally when scrolled into view
+  const seasonBars = document.querySelectorAll('#seasonSvg rect');
+  if (seasonBars.length) {
+    gsap.from(seasonBars, {
+      scaleX: 0,
+      transformOrigin: 'left center',
+      duration: 0.9,
+      stagger: 0.1,
+      ease: 'power3.out',
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: '#seasonSvg',
+        start: 'top 88%',
+        once: true,
+      },
+    });
+  }
+}
+
 initHeader();
 initReveals();
 initStage3D();
 const calc = initCalculator();
 initBookingDemo(calc);
+initSectionAnimations();
